@@ -7,8 +7,10 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
 echo "Inizio backup dei dati..."
 
-# BUG: Lo script fallisce se DEST_DIR non esiste. 
-# Serve un comando che crei la cartella prima del backup.
+if [! -d "$DEST_DIR" ]; then
+    mkdir -p "$DEST_DIR"
+fi
+
 cp -r $SOURCE_DIR "$DEST_DIR/backup_$TIMESTAMP"
 
 if [ $? -eq 0 ]; then
